@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>극단 여흥 | 흥을 돋우는 무대</title>
+<meta name="description" content="극단 여흥 — 마당에서, 학교에서, 축제 한복판에서. 관객이 모인 곳을 무대로 만드는 배우들의 극단. 공연 기획·홍보·섭외 파트너 비결컴퍼니(B:KEY).">
+<meta property="og:type" content="website">
+<meta property="og:title" content="극단 여흥 | 흥을 돋우는 무대">
+<meta property="og:description" content="마당극 · 연극 · 음악극 · 찾아가는 공연. 공연 섭외 문의는 공식 파트너 비결컴퍼니(B:KEY)로.">
+<meta name="theme-color" content="#0E0C10">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/hahmlet@5.3.1/300.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/hahmlet@5.3.1/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cormorant-garamond@5.3.1/500-italic.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cormorant-garamond@5.3.1/600.css">
+<style>
+:root{--ink:#0E0C10;--ink2:#17131A;--velvet:#5E1D4B;--crimson:#8A2D6E;--gold:#C6A46A;--gold2:#A88850;--cream:#F3EDE3;--paper:#F6F2EC;--mute:#A9A1A8;--line:rgba(198,164,106,.26);
+--song:"Hahmlet","Noto Serif KR",serif;--lat:"Cormorant Garamond",Georgia,serif;--sans:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;--gut:clamp(20px,5vw,72px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--ink);color:var(--cream);font-size:16.5px;line-height:1.75;letter-spacing:-.01em;word-break:keep-all;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}img{display:block;max-width:100%}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.wrap{max-width:1180px;margin:0 auto;padding:0 var(--gut)}
+
+/* 상단 줄 */
+.top{position:fixed;inset:0 0 auto 0;z-index:30;display:flex;align-items:center;justify-content:space-between;padding:12px var(--gut);transition:background .3s}
+.top.on{background:rgba(14,12,16,.9);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.top .nm{font-family:var(--song);font-size:20px;color:var(--cream);opacity:0;transition:opacity .3s}
+.top.on .nm{opacity:1}
+.top nav{display:none;gap:26px;font-size:14.5px;color:var(--mute)}
+.top nav a:hover{color:var(--gold)}
+.top .cta{font-size:14px;font-weight:600;border:1px solid var(--gold);color:var(--gold);padding:7px 16px;border-radius:99px}
+
+/* 첫 화면: 조명이 켜지는 뮤지컬 무대 */
+.stage{position:relative;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;overflow:hidden;
+background:radial-gradient(80% 40% at 50% 100%,rgba(138,45,110,.34),rgba(138,45,110,0) 70%),radial-gradient(40% 30% at 50% 42%,rgba(243,226,190,.10),rgba(243,226,190,0) 70%),var(--ink)}
+.beam{position:absolute;top:-6%;width:46vmax;height:118%;z-index:1;transform-origin:50% 0;pointer-events:none;
+ background:linear-gradient(180deg,rgba(246,228,190,.30),rgba(246,228,190,.06) 62%,rgba(246,228,190,0));clip-path:polygon(46% 0,54% 0,100% 100%,0 100%);filter:blur(6px);opacity:0;
+ animation:on 1.6s ease forwards,sway 9s ease-in-out 1.6s infinite alternate}
+.beam.b1{left:calc(50% - 23vmax);--r:-24deg;animation-delay:.2s,1.8s}
+.beam.b2{left:calc(50% - 23vmax);--r:24deg;animation-delay:.55s,2.1s}
+.beam.b3{left:calc(50% - 23vmax);--r:0deg;opacity:0;animation-delay:.9s,2.4s;background:linear-gradient(180deg,rgba(198,164,106,.22),rgba(198,164,106,0) 70%)}
+@keyframes on{from{opacity:0;transform:rotate(var(--r)) scaleY(.6)}to{opacity:1;transform:rotate(var(--r))}}
+@keyframes sway{from{transform:rotate(var(--r))}to{transform:rotate(calc(var(--r) * .7))}}
+.bulbs{position:absolute;left:0;right:0;height:10px;z-index:2;background:radial-gradient(circle,var(--gold) 1.6px,transparent 2.4px) 0 50%/22px 10px repeat-x;opacity:.55;animation:tw 2.4s steps(2) infinite}
+.bulbs.t{top:64px}.bulbs.b{bottom:22px}
+@keyframes tw{50%{opacity:.25}}
+.kick{font-family:var(--lat);font-style:italic;font-weight:500;font-size:clamp(17px,2.4vw,22px);color:var(--gold);letter-spacing:.04em;margin-top:22px}
+.hin{position:relative;z-index:3;padding:110px var(--gut) 70px;animation:rise 1.4s ease .9s both}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.hin .logo{width:min(250px,56vw);margin:0 auto}
+.hin h1{font-family:var(--song);font-weight:300;font-size:clamp(36px,7.6vw,70px);line-height:1.2;margin-top:6px;color:#FFF8EE;letter-spacing:-.02em}
+.hin p{color:var(--mute);margin-top:10px;font-size:clamp(15px,2.2vw,18px)}
+.hbtn{display:flex;gap:10px;justify-content:center;margin-top:28px;flex-wrap:wrap}
+.btn{display:inline-block;padding:13px 24px;font-weight:600;font-size:15px;border-radius:99px}
+.btn.g{background:var(--gold);color:var(--ink)}.btn.o{border:1px solid rgba(243,237,227,.45)}
+
+/* 공식 파트너 띠 */
+.pband{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#141117}
+.pband .wrap{display:flex;align-items:center;justify-content:center;gap:14px 22px;flex-wrap:wrap;padding-top:16px;padding-bottom:16px;text-align:center}
+.pband small{font-size:11.5px;letter-spacing:.32em;color:var(--gold);font-weight:600}
+.bk{display:inline-flex;align-items:center;gap:9px;font-weight:700;font-size:17px;color:#E9EDF3;letter-spacing:.02em}
+.bk svg{width:28px;height:28px}
+.bk em{font-style:normal;font-weight:500;font-size:14px;color:#B9C4D3}
+.pband p{font-size:13.5px;color:var(--mute);flex-basis:100%}
+
+/* 막 표시 */
+section{padding:clamp(76px,11vw,140px) 0}
+.act{display:flex;align-items:baseline;gap:14px;margin-bottom:26px}
+.act span{font-family:var(--lat);font-style:italic;font-weight:500;color:var(--gold);font-size:22px;white-space:nowrap;letter-spacing:.04em}
+.act span::after{content:"";display:inline-block;width:40px;height:1px;background:var(--gold);vertical-align:middle;margin-left:12px;opacity:.6}
+.act h2{font-family:var(--song);font-weight:300;font-size:clamp(30px,5vw,46px);line-height:1.25;color:#FFF8EE}
+.lead{color:var(--mute);max-width:640px}
+
+/* 극단 소개 */
+.about .grid{display:grid;gap:34px}
+.about .big{font-family:var(--song);font-size:clamp(22px,3.4vw,32px);line-height:1.55;color:var(--cream)}
+.about .big b{color:var(--gold);font-weight:400}
+.word{border:1px solid var(--line);padding:22px 24px;align-self:start}
+.word dt{font-family:var(--song);font-size:30px;color:var(--gold)}
+.word dt small{font-size:15px;color:var(--mute);margin-left:8px;font-family:var(--sans)}
+.word dd{color:var(--mute);font-size:15px;margin-top:6px}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+.tags li{list-style:none;font-size:13.5px;border:1px solid var(--line);padding:4px 12px;border-radius:99px;color:var(--cream)}
+.greet[hidden]{display:none}
+.greet{margin-top:56px;display:grid;gap:22px;align-items:center;background:var(--ink2);border-left:3px solid var(--crimson);padding:28px 26px}
+.greet .ph{width:96px;height:96px;border-radius:50%;background:radial-gradient(circle at 50% 38%,#2E2733 0 28%,transparent 29%),radial-gradient(ellipse at 50% 100%,#2E2733 0 46%,transparent 47%),#1D1922;border:1px solid var(--line)}
+.greet blockquote{font-size:16px;color:var(--cream);line-height:1.85}
+.greet cite{display:block;margin-top:12px;font-style:normal;color:var(--gold);font-size:14.5px}
+
+/* 배우 */
+.cast{background:linear-gradient(180deg,var(--ink),#151119)}
+.roster{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:34px}
+.card{position:relative;text-align:left;background:#1A161E;border:1px solid rgba(198,164,106,.16);transition:transform .25s,border-color .25s;display:flex;flex-direction:column}
+.card:hover{transform:translateY(-3px);border-color:var(--gold)}
+.card .pic{aspect-ratio:3/4;overflow:hidden;background:#231D27}
+.card .pic img{width:100%;height:100%;object-fit:cover;filter:saturate(.92) contrast(1.03)}
+.card .tx{padding:12px 12px 14px}
+.card h3{font-family:var(--song);font-weight:300;font-size:21px;color:#FFF8EE}
+.card .f{font-size:12px;color:var(--gold);letter-spacing:.02em}
+.card ul{list-style:none;margin-top:6px;font-size:12.5px;color:var(--mute);line-height:1.55}
+.card ul li{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card.soon{border-style:dashed;cursor:default}
+.card.soon .pic{display:flex;align-items:flex-end;justify-content:center;background:radial-gradient(45% 55% at 50% 0%,rgba(246,228,190,.18),transparent 70%),radial-gradient(ellipse at 50% 92%,rgba(198,164,106,.22) 0 22%,transparent 23%),#17131A}
+.card.soon .pic span{font-family:var(--song);color:rgba(244,232,212,.38);font-size:20px;margin-bottom:22%}
+.card.soon:hover{transform:none;border-color:rgba(198,164,106,.16)}
+
+/* 상세 창 */
+.modal{position:fixed;inset:0;z-index:50;display:none;align-items:flex-end;justify-content:center;background:rgba(8,4,5,.78)}
+.modal.on{display:flex}
+.sheet{background:#17131A;border-top:2px solid var(--gold);width:100%;max-width:880px;max-height:92svh;overflow:auto;padding:26px 22px 30px;position:relative}
+.x{position:absolute;right:12px;top:10px;font-size:28px;color:var(--mute);width:44px;height:44px}
+.sheet .ph2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sheet .ph2 img{aspect-ratio:3/4;object-fit:cover;width:100%}
+.sheet .ph2 img:only-child{grid-column:1/-1;aspect-ratio:4/5;object-position:50% 20%}
+.sheet h3{font-family:var(--song);font-weight:300;font-size:34px;margin-top:18px;color:#FFF8EE}
+.sheet .f{color:var(--gold);font-size:14px}
+.sheet h4{font-size:13px;letter-spacing:.2em;color:var(--gold);margin-top:20px;font-weight:600}
+.sheet ul{list-style:none;margin-top:6px}
+.sheet ul li{padding:6px 0;border-bottom:1px solid rgba(244,232,212,.08);font-size:15px}
+.sns{display:flex;gap:8px;margin-top:22px;flex-wrap:wrap}
+.sns a{font-size:14px;padding:9px 16px;border:1px solid var(--gold);color:var(--gold);border-radius:99px}
+.sns a.off{border-color:rgba(244,232,212,.2);color:rgba(244,232,212,.35);pointer-events:none}
+
+/* 신작 */
+.new .poster{margin-top:30px;display:grid;gap:0;border:1px solid var(--line);background:linear-gradient(135deg,#241523,#121014)}
+.poster .art{min-height:240px;position:relative;overflow:hidden;background:radial-gradient(50% 70% at 50% 0%,rgba(246,228,190,.22),transparent 70%),linear-gradient(180deg,#3A1733,#121014)}
+.poster .art::before{content:"2027";position:absolute;left:22px;bottom:-14px;font-family:var(--lat);font-weight:600;font-size:120px;color:rgba(198,164,106,.14);line-height:1}
+.poster .art::after{content:"♪";position:absolute;right:28px;top:20px;font-family:var(--song);font-size:76px;color:var(--gold);opacity:.55}
+.poster .in{padding:26px 24px 30px}
+.poster .st{display:inline-block;font-size:12.5px;letter-spacing:.14em;color:var(--ink);background:var(--gold);padding:3px 10px;font-weight:700}
+.poster h3{font-family:var(--song);font-weight:300;font-size:clamp(26px,4vw,36px);margin-top:14px;color:#FFF8EE}
+.poster p{color:var(--mute);margin-top:8px}
+.poster dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin-top:16px;font-size:14.5px}
+.poster dt{color:var(--gold)}
+
+/* 공연 제안 */
+.offer{background:var(--paper);color:#221C24}
+.offer .act h2{color:#221C24}.offer .act span{color:var(--velvet)}.offer .act span::after{background:var(--velvet)}
+.offer .lead{color:#665d66}
+.menu{display:grid;gap:16px;margin-top:32px}
+.prog{background:#fff;border:1px solid #E6DED2;border-radius:14px;padding:24px 22px;display:flex;flex-direction:column}
+.prog .n{font-family:var(--lat);font-style:italic;font-weight:500;color:var(--crimson);font-size:19px}
+.prog h3{font-family:var(--song);font-weight:300;font-size:27px;margin-top:4px}
+.prog p{color:#5d5560;font-size:15px;margin-top:8px;flex:1}
+.prog dl{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;font-size:13.5px;margin-top:14px;color:#5d5560}
+.prog dt{color:var(--velvet);font-weight:600}
+.prog a{margin-top:18px;align-self:flex-start;font-weight:700;font-size:14.5px;border-bottom:2px solid var(--crimson);color:var(--velvet)}
+
+/* 문의 */
+.call{text-align:center;background:radial-gradient(60% 80% at 50% 0%,rgba(138,45,110,.38),transparent 70%),var(--ink)}
+.call h2{font-family:var(--song);font-weight:300;font-size:clamp(30px,5.4vw,50px);line-height:1.3;color:#FFF8EE}
+.call .lead{margin:14px auto 0}
+.call .who{margin-top:26px;font-size:14px;color:var(--gold);letter-spacing:.06em}
+.call .ways{display:grid;gap:10px;max-width:520px;margin:18px auto 0}
+.call .ways a{border-radius:99px;display:flex;justify-content:space-between;align-items:center;border:1px solid var(--line);padding:15px 18px;font-size:16px}
+.call .ways a span{color:var(--mute);font-size:13.5px}
+.call .ways a:first-child{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+.call .ways a:first-child span{color:#4d3b1f}
+
+footer{border-top:1px solid var(--line);padding:0 0 40px}
+footer .pband{border:0;border-bottom:1px solid var(--line)}
+.fin{padding-top:26px;text-align:center;font-size:13px;color:#857d86;line-height:1.9}
+.fin .lg{width:150px;margin:0 auto 12px}
+
+@media (min-width:760px){
+ .top nav{display:flex}
+ .about .grid{grid-template-columns:1.5fr 1fr;gap:56px}
+ .greet{grid-template-columns:96px 1fr;padding:34px 38px}
+ .roster{grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+ .poster{grid-template-columns:1fr 1.3fr}
+ .menu{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+ .modal{align-items:center}
+ .sheet{display:grid;grid-template-columns:1fr 1.15fr;gap:28px;padding:34px}
+ .sheet h3{margin-top:0}
+ .pband p{flex-basis:auto}
+ .hin .logo{width:300px}
+}
+@media (min-width:1100px){.menu{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (prefers-reduced-motion:reduce){.beam,.hin,.bulbs{animation:none}.beam{opacity:1;transform:rotate(var(--r))}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="bkey" viewBox="0 0 100 100"><rect width="100" height="100" rx="20" fill="#0A1E3C"/><circle cx="50" cy="31.6" r="12.35" fill="none" stroke="#B9C4D3" stroke-width="10.7"/><path d="M38 60H62V70.5H51V83H38Z" fill="#B9C4D3"/></symbol>
+</defs></svg>
+
+<header class="top" id="top">
+ <a class="nm" href="#">극단 여흥</a>
+ <nav aria-label="메뉴"><a href="#about">극단 소개</a><a href="#cast">배우</a><a href="#new">신작</a><a href="#offer">공연 제안</a></nav>
+ <a class="cta" href="#call">공연 문의</a>
+</header>
+
+<div class="stage">
+ <div class="beam b1"></div><div class="beam b2"></div><div class="beam b3"></div><div class="bulbs t"></div><div class="bulbs b"></div>
+ <div class="hin">
+  <img class="logo" src="media/logo-v.svg" alt="극단 여흥">
+  <p class="kick">a musical company</p>
+  <h1>흥을 돋우는 무대</h1>
+  <p>마당에서, 학교에서, 축제 한복판에서.</p>
+  <div class="hbtn"><a class="btn g" href="#cast">배우 만나기</a><a class="btn o" href="#offer">공연 제안 보기</a></div>
+ </div>
+</div>
+
+<div class="pband"><div class="wrap">
+ <small>OFFICIAL PARTNER</small>
+ <a class="bk" href="https://bkeyad.co.kr" target="_blank" rel="noopener"><svg><use href="#bkey"/></svg>B:KEY <em>비결컴퍼니</em></a>
+ <p>공연 기획·홍보·섭외 파트너: 비결컴퍼니(B:KEY)</p>
+</div></div>
+
+<section class="about" id="about"><div class="wrap">
+ <div class="act"><span>Act I</span><h2>극단 소개</h2></div>
+ <div class="grid">
+  <div>
+   <p class="big">무대는 극장 안에만 있지 않습니다.<br>사람이 모인 곳이면 어디든 <b>무대</b>가 됩니다.</p>
+   <p class="lead" style="margin-top:18px">극단 여흥은 연극·뮤지컬·음악극·마당극 무대를 거쳐 온 배우들이 함께 만든 극단입니다. 축제 마당에는 관객과 주고받는 마당극을, 학교에는 찾아가는 공연을, 지역에는 그 고장의 이야기를 담은 창작극을 올립니다.</p>
+   <ul class="tags"><li>연극</li><li>마당극</li><li>음악극</li><li>찾아가는 공연</li><li>지역 창작극</li></ul>
+  </div>
+  <dl class="word"><dt>여흥<small>餘興</small></dt><dd>모임이나 잔치의 흥을 돋우려고 곁들이는 놀이와 공연. 극단 여흥은 관객의 하루에 흥을 하나 더 얹는 무대를 만듭니다.</dd></dl>
+ </div>
+ <div class="greet" hidden>
+  <div class="ph" aria-hidden="true"></div>
+  <div><blockquote>“배우가 관객 가까이 설수록 이야기는 더 크게 들립니다. 마당에서든 강당에서든, 그 자리에 모인 분들이 함께 웃고 함께 울 수 있는 무대를 만들겠습니다.”</blockquote>
+  <cite>극단 여흥 대표 · 연출 이재섭</cite></div>
+ </div>
+</div></section>
+
+<section class="cast" id="cast"><div class="wrap">
+ <div class="act"><span>Act II</span><h2>배우</h2></div>
+ <p class="lead">사진을 누르면 경력과 특기를 볼 수 있습니다.</p>
+ <div class="roster" id="roster"></div>
+</div></section>
+
+<section class="new" id="new"><div class="wrap">
+ <div class="act"><span>Coming Soon</span><h2>창작 신작</h2></div>
+ <div class="poster">
+  <div class="art" aria-hidden="true"></div>
+  <div class="in">
+   <span class="st">2027 창작 신작 준비 중</span>
+   <h3 id="newTitle">작품명 곧 공개</h3>
+   <p id="newLine">지역의 이야기를 관객과 함께 주고받는 무대로 옮기는 창작극을 준비하고 있습니다.</p>
+   <dl><dt>형식</dt><dd id="newForm">창작 연극 · 마당극</dd><dt>대상</dt><dd id="newWho">온 가족 관객</dd><dt>공개</dt><dd id="newWhen">2027년</dd></dl>
+  </div>
+ </div>
+</div></section>
+
+<section class="offer" id="offer"><div class="wrap">
+ <div class="act"><span>Act III</span><h2>공연 제안</h2></div>
+ <p class="lead">행사의 성격과 장소, 관객에 맞춰 공연을 짜 드립니다. 공연 초청·섭외 문의는 공연 기획 파트너 비결컴퍼니가 받습니다.</p>
+ <div class="menu">
+  <article class="prog"><span class="n">하나</span><h3>축제 마당극</h3><p>관객과 말을 주고받으며 축제 한가운데를 채우는 마당극. 그 고장의 특산물과 지명을 이야기 속에 녹여 냅니다.</p><dl><dt>대상</dt><dd>지역 축제·전통시장 행사</dd><dt>규모</dt><dd>배우 5~8명 · 40~60분(협의)</dd></dl><a href="#call">이 공연 문의하기</a></article>
+  <article class="prog"><span class="n">둘</span><h3>찾아가는 학교 공연</h3><p>교실과 강당으로 찾아가는 공연과 연극 놀이 수업. 공연이 끝나면 배우와 함께 장면을 만들어 봅니다.</p><dl><dt>대상</dt><dd>초·중·고, 청소년 기관</dd><dt>규모</dt><dd>배우 3~6명 · 40~90분(협의)</dd></dl><a href="#call">이 공연 문의하기</a></article>
+  <article class="prog"><span class="n">셋</span><h3>지역 이야기 창작극</h3><p>그 지역의 역사와 인물, 전해 오는 이야기를 새 작품으로 만들어 무대에 올립니다.</p><dl><dt>대상</dt><dd>지자체·문화재단·기념 행사</dd><dt>규모</dt><dd>작품 규모에 맞춰 협의</dd></dl><a href="#call">이 공연 문의하기</a></article>
+  <article class="prog"><span class="n">넷</span><h3>행사 사회·캐릭터 연기</h3><p>개막식·기념식 사회, 행사 캐릭터와 인물 재현, 거리 퍼포먼스로 현장의 분위기를 만듭니다.</p><dl><dt>대상</dt><dd>기업·기관 행사, 축제</dd><dt>규모</dt><dd>배우 1명부터(협의)</dd></dl><a href="#call">이 공연 문의하기</a></article>
+ </div>
+</div></section>
+
+<section class="call" id="call"><div class="wrap">
+ <p class="kick" style="margin:0 0 14px">Curtain Call</p>
+ <h2>무대가 필요한 곳이라면<br>어디든 찾아갑니다</h2>
+ <p class="lead">공연 초청, 축제 섭외, 기업 행사, 협업 문의는 공연 기획 파트너 비결컴퍼니(B:KEY)가 받습니다.</p>
+ <p class="who">공연 문의 · 비결컴퍼니(B:KEY)</p>
+ <div class="ways">
+  <a href="tel:01037418699">전화 문의 <span>010-3741-8699</span></a>
+  <a href="mailto:bkeyad@naver.com?subject=%EA%B7%B9%EB%8B%A8%20%EC%97%AC%ED%9D%A5%20%EA%B3%B5%EC%97%B0%20%EB%AC%B8%EC%9D%98">메일 문의 <span>bkeyad@naver.com</span></a>
+  <a href="https://bkeyad.co.kr/#contact" target="_blank" rel="noopener">비결컴퍼니 홈페이지 <span>bkeyad.co.kr</span></a>
+ </div>
+</div></section>
+
+<footer>
+ <div class="pband"><div class="wrap">
+  <small>OFFICIAL PARTNER</small>
+  <a class="bk" href="https://bkeyad.co.kr" target="_blank" rel="noopener"><svg><use href="#bkey"/></svg>B:KEY <em>비결컴퍼니</em></a>
+  <p>공연 기획·홍보·섭외 파트너: 비결컴퍼니(B:KEY)</p>
+ </div></div>
+ <div class="fin wrap">
+  <img class="lg" src="media/logo-h.svg" alt="">
+  상호 극단 여흥 · 대표 이재섭<br>© 극단 여흥
+ </div>
+</footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mName">
+ <div class="sheet">
+  <button class="x" id="mClose" aria-label="닫기">×</button>
+  <div class="ph2" id="mPh"></div>
+  <div>
+   <h3 id="mName"></h3><p class="f" id="mField"></p>
+   <h4>주요 경력</h4><ul id="mCareer"></ul>
+   <h4 id="mSkH">특기</h4><ul id="mSkill"></ul>
+   <div class="sns" id="mSns"></div>
+  </div>
+ </div>
+</div>
+
+<script>
+/* 배우 목록 — 새 배우는 이 목록에 한 덩어리를 더하면 됩니다(사진은 media 폴더).
+   insta·threads·blog에 주소를 넣으면 상세 창 단추가 켜집니다. */
+const CAST=[
+ {name:"서윤",field:"드라마 · 연극 · 뮤지컬",pics:["seoyun-1.jpg","seoyun-2.jpg"],
+  top:["KBS1 「금이야 옥이야」","tvN 「슬기로운 의사생활」","연극 「도촌 사람들」"],
+  career:["KBS1 「금이야 옥이야」","tvN 「슬기로운 의사생활」","KBS2 「피도 눈물도 없이」","MBC 「하늘의 인연」","JTBC 「신성한, 이혼」","연극 「세 사람」 「변증법」 「황해」 「설녀」","연극 「도촌 사람들」(대한민국연극제)","뮤지컬 「투란도트」"],
+  skill:["벨리댄스","MC","마술","전라도 사투리"],insta:"",threads:"",blog:""},
+ {name:"박은서",field:"뮤지컬 · 음악극",pics:["parkeunseo-1.jpg","parkeunseo-2.jpg"],
+  top:["뮤지컬 「넥스트 투 노멀」 다이애나","음악극 「설중화」 서윤화","창작뮤지컬 「황산벌」"],
+  career:["뮤지컬 「넥스트 투 노멀」 다이애나","뮤지컬 「님만헤민 게스트하우스」 정희","음악극 「설중화」 서윤화","창작뮤지컬 「황산벌」","「작은 바다」 경애","뮤지컬 「김마리아」 「스모크」","핑크퐁 베베핀 해피콘서트"],
+  skill:["현대무용"],insta:"",threads:"",blog:""},
+ {name:"정주원",field:"드라마 · 영화",pics:["jungjuwon-1.jpg","jungjuwon-2.jpg"],
+  top:["SBS 「나도 엄마야」","JTBC 「청춘시대2」","영화 「뷰티 인사이드」"],
+  career:["SBS 「나도 엄마야」(조연)","JTBC 「하녀들」 「어쩌다 18」 「청춘시대2」(고정)","JTBC 「마녀보감」","영화 「뷰티 인사이드」 「파미르」 「코리안 드림」","독립영화 「심판」"],
+  skill:["노래","피아노","수어"],insta:"",threads:"",blog:""},
+ {name:"강나리",field:"연극 · 음악극 · 마당극 · 퍼포먼스",pics:["kangnari-1.jpg","kangnari-2.jpg"],
+  top:["「신의 아그네스」 원장수녀","「욕망이라는 이름의 전차」 블랑쉬","마당극 「새우젓 싸움에 고래등 터졌다」"],
+  career:["「신의 아그네스」 원장수녀","「욕망이라는 이름의 전차」 블랑쉬","마당극 「새우젓 싸움에 고래등 터졌다」","뮤지컬 「만경을 넘어 하늘을 오르다」","음악극 「십이야」 「카르멘」 「그녀를 구하라」","「우동 한 그릇」","넌버벌 「비타민」 타악","컬러마임·인형극 퍼포머, 애니메이션 목소리"],
+  skill:["마당극","타악","마임","인형 조종"],insta:"",threads:"",blog:""},
+ {name:"이현진",field:"영화 · 드라마 · 연극",pics:["leehyunjin-1.jpg","leehyunjin-2.jpg"],
+  top:["영화 「인생은 꿈이었다」 주연","SBS 「끝없는 사랑」","연극 「뉴 보잉보잉」"],
+  career:["영화 「인생은 꿈이었다」(주연)","영화 「레디, 액션」","SBS 「끝없는 사랑」","연극 「개 같은 아빠」 「환상의 짝궁」 「뉴 보잉보잉」","연극 「엽기적인 그녀」 「수상한 흥신소」","웹드라마 다수"],
+  skill:[],insta:"",threads:"",blog:""},
+ {name:"임수연(임수안)",field:"뮤지컬 · 성악 · 콘서트",pics:["limsuyeon-1.jpg"],
+  top:["이승철 40주년 투어 콘서트 코러스","뮤지컬 「콩나물버스」 버스안내양","오페라 「나비부인」 게이샤"],
+  career:["이승철 40주년 투어 콘서트 코러스 (2026)","뮤지컬펍 「커튼콜」 멀티 (2026)","뮤지컬 「콩나물버스」 버스안내양 (2025)","뮤지컬 갈라 「드림온스테이지」 드림걸즈 (2024)","오페라 「나비부인」 게이샤 (2024)"],
+  skill:["성악 (계원예고·가천대학교 성악 전공)","뮤지컬·연극 (단국문화예술대학원 뮤지컬연극 전공)"],insta:"https://www.instagram.com/imswan_s2_/",threads:"",blog:""},
+];
+const TOTAL=10;
+const R=document.getElementById('roster');
+CAST.forEach((c,i)=>{const b=document.createElement('button');b.className='card';b.setAttribute('aria-label',c.name+' 상세 보기');
+ b.innerHTML=`<div class="pic"><img src="media/${c.pics[0]}" alt="배우 ${c.name}"></div><div class="tx"><h3>${c.name}</h3><p class="f">${c.field}</p><ul>${c.top.map(t=>`<li>${t}</li>`).join('')}</ul></div>`;
+ b.onclick=()=>openM(i);R.appendChild(b)});
+for(let i=CAST.length;i<TOTAL;i++){const d=document.createElement('div');d.className='card soon';d.innerHTML='<div class="pic"><span>곧 공개</span></div><div class="tx"><h3>&nbsp;</h3><p class="f">배우 소개 준비 중</p></div>';R.appendChild(d)}
+const M=document.getElementById('modal');
+function li(a){return a.map(t=>`<li>${t}</li>`).join('')}
+function openM(i){const c=CAST[i];
+ document.getElementById('mPh').innerHTML=c.pics.map(p=>`<img src="media/${p}" alt="배우 ${c.name}">`).join('');
+ document.getElementById('mName').textContent=c.name;document.getElementById('mField').textContent=c.field;
+ document.getElementById('mCareer').innerHTML=li(c.career);
+ document.getElementById('mSkill').innerHTML=li(c.skill);document.getElementById('mSkH').style.display=c.skill.length?'':'none';
+ document.getElementById('mSns').innerHTML=[['인스타그램',c.insta],['쓰레드',c.threads],['블로그',c.blog]].map(([n,u])=>u?`<a href="${u}" target="_blank" rel="noopener">${n}</a>`:`<a class="off" aria-disabled="true">${n} 준비 중</a>`).join('');
+ M.classList.add('on');document.body.style.overflow='hidden'}
+function closeM(){M.classList.remove('on');document.body.style.overflow=''}
+document.getElementById('mClose').onclick=closeM;M.onclick=e=>{if(e.target===M)closeM()};addEventListener('keydown',e=>{if(e.key==='Escape')closeM()});
+const T=document.getElementById('top');addEventListener('scroll',()=>T.classList.toggle('on',scrollY>80),{passive:true});
+</script>
+</body>
+</html>
