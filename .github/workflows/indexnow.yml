@@ -1,0 +1,53 @@
+name: 검색엔진에 새 페이지 알리기
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - env:
+          BEFORE: ${{ github.event.before }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          cat > /tmp/notify.py <<'PY'
+          # 바뀐 페이지 주소를 검색엔진에 알림 (sitemap.xml에 있는 주소만)
+          import json, os, re, subprocess, sys, time, urllib.request
+          host = open("CNAME").read().strip()
+          key = next(f[:-4] for f in os.listdir(".") if re.fullmatch(r"[0-9a-f]{32}\.txt", f))
+          urls = re.findall(r"<loc>\s*(.*?)\s*</loc>", open("sitemap.xml", encoding="utf-8").read())
+          before, event = os.environ.get("BEFORE", ""), os.environ.get("EVENT", "push")
+          changed = None
+          if event == "push" and before.strip("0"):
+              r = subprocess.run(["git", "-c", "core.quotepath=off", "diff", "--name-only", before, "HEAD"], capture_output=True, text=True)
+              changed = r.stdout.split("\n") if r.returncode == 0 else None
+          def path(u): return u.split(host, 1)[1].lstrip("/") + "index.html"
+          def get(u):
+              q = urllib.request.Request(u + "?t=%d" % time.time(), headers={"User-Agent": "Mozilla/5.0"})
+              return urllib.request.urlopen(q, timeout=20).read()
+          if changed is None or ".github/workflows/indexnow.yml" in changed: send = urls
+          else: send = [u for u in urls if path(u) in changed]
+          if not send: print("알릴 페이지 없음"); sys.exit()
+          if os.environ.get("DRY"): print(host, key[:4] + "…", len(send), send); sys.exit()
+          left = {u: open(path(u), "rb").read() for u in send}
+          left["https://%s/%s.txt" % (host, key)] = open(key + ".txt", "rb").read()
+          for _ in range(30):                       # 새 내용이 실제 주소에 나올 때까지 최대 10분
+              for u in list(left):
+                  try:
+                      if get(u).strip() == left[u].strip(): del left[u]
+                  except Exception as e: print(u, e)
+              if not left: break
+              time.sleep(20)
+          if left: sys.exit("아직 새 내용이 안 보임: %s" % list(left))
+          body = json.dumps({"host": host, "key": key, "keyLocation": "https://%s/%s.txt" % (host, key), "urlList": send}).encode()
+          q = urllib.request.Request("https://api.indexnow.org/indexnow", body, {"Content-Type": "application/json; charset=utf-8"})
+          print("응답", urllib.request.urlopen(q, timeout=30).status, len(send), "장", *send, sep="\n")
+          PY
+          python3 /tmp/notify.py
