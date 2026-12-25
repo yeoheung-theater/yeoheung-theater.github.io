@@ -181,6 +181,21 @@ footer .pband{border:0;border-bottom:1px solid var(--line)}
 @media (min-width:1100px){.menu{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media (prefers-reduced-motion:reduce){.beam,.hin,.bulbs{animation:none}.beam{opacity:1;transform:rotate(var(--r))}}
 .x{z-index:3;background:rgba(14,12,16,.78);color:#FFF8EE;border-radius:99px;line-height:1}@media (max-width:759px){.x{position:sticky;float:right;top:0;right:0;margin:-14px -10px -30px 0}}.vids{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.vid{position:relative;display:block;grid-column:1/-1;aspect-ratio:16/9;background:#000;overflow:hidden}.vid.tall{grid-column:auto;aspect-ratio:9/16}.vid img,.vid iframe,.vid video{width:100%;height:100%;border:0;object-fit:cover;display:block}.vid::after{content:"";position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px;border-radius:50%;background:rgba(14,12,16,.72);border:1.5px solid var(--gold)}.vid::before{content:"";position:absolute;z-index:1;left:50%;top:50%;margin:-10px 0 0 -6px;border:10px solid transparent;border-left:16px solid var(--gold);border-right:0}.vid b{position:absolute;left:0;right:0;bottom:0;padding:26px 12px 10px;font-weight:600;font-size:14px;background:linear-gradient(transparent,rgba(0,0,0,.78))}.vid.play::before,.vid.play::after{display:none}
+
+/* 무대 영상 · 작품 */
+.live{background:#0A080B}
+.film{position:relative;margin-top:30px;aspect-ratio:16/9;background:#000;overflow:hidden;border:1px solid var(--line)}
+.film video{width:100%;height:100%;object-fit:cover;display:block}
+.film .hush{position:absolute;right:14px;bottom:14px;padding:8px 16px;font-size:13.5px;color:var(--cream);background:rgba(14,12,16,.66);border:1px solid rgba(243,237,227,.35);border-radius:99px}
+.work{display:grid;gap:18px;margin-top:26px}
+.work h3{font-family:var(--song);font-weight:300;font-size:clamp(25px,3.6vw,36px);line-height:1.35;color:#FFF8EE}
+.work h3 small{display:block;font-family:var(--sans);font-size:14.5px;color:var(--gold);margin-bottom:4px}
+.work p{color:#CFC6C9;max-width:620px}.work .go{justify-self:start;align-self:end}
+.stills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:18px}
+.stills img{width:100%;aspect-ratio:3/2;object-fit:cover}
+.body .ttl small{display:block;font-family:var(--sans);font-size:14.5px;color:var(--gold);margin-bottom:4px}
+.top nav a{white-space:nowrap}
+@media (min-width:760px){.top nav{gap:clamp(11px,1.9vw,26px)}.work{grid-template-columns:1fr auto;gap:8px 40px}.stills{grid-template-columns:repeat(4,minmax(0,1fr))}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TheaterGroup", "name": "극단 여흥", "url": "https://yeoheung.co.kr/"}</script>
 </head>
@@ -191,7 +206,7 @@ footer .pband{border:0;border-bottom:1px solid var(--line)}
 
 <header class="top" id="top">
  <a class="nm" href="#">극단 여흥</a>
- <nav aria-label="메뉴"><a href="/about/">극단 소개</a><a href="/actors/">배우</a><a href="/program/festival/">축제 뮤지컬</a><a href="/program/school/">학교 뮤지컬</a><a href="/contact/">섭외 안내</a></nav>
+ <nav aria-label="메뉴"><a href="/about/">극단 소개</a><a href="/actors/">배우</a><a href="/program/festival/">축제 뮤지컬</a><a href="/program/family/">가족 뮤지컬</a><a href="/program/school/">학교 뮤지컬</a><a href="/contact/">섭외 안내</a></nav>
  <a class="cta" href="#call">공연 문의</a>
 </header>
 
@@ -260,6 +275,13 @@ footer .pband{border:0;border-bottom:1px solid var(--line)}
  <p style="margin-top:30px;text-align:center"><a class="btn o" href="/actors/">배우 경력 모두 보기</a></p>
 </div></section>
 
+<section class="live" id="live"><div class="wrap">
+ <div class="act"><span>On Stage</span><h2>무대 영상</h2></div>
+ <p class="lead">노래하고, 마술을 부리고, 객석과 함께 춤추는 공연 실황입니다.</p>
+ <div class="film"><video muted loop playsinline preload="none" poster="/media/christmas-poster.jpg" aria-label="매직컬 크리스마스의 유령들 공연 실황, 소리 없는 영상"><source src="/media/christmas.mp4" type="video/mp4"></video><button class="hush" type="button">영상 보기</button></div>
+ <div class="work"><div><h3><small>가족 매직컬</small>크리스마스의 유령들</h3><p>구두쇠 영감 앞에 유령들이 찾아온 하룻밤. 「크리스마스 캐럴」을 우리 정서와 웃음으로 새로 쓴 뮤지컬입니다.</p></div><a class="go" style="color:var(--gold);border-bottom:1px solid var(--gold)" href="/program/family/">가족 뮤지컬 보기</a></div>
+</div></section>
+
 <section class="new" id="new"><div class="wrap">
  <div class="act"><span>Coming Soon</span><h2>창작 신작</h2></div>
  <div class="poster">
@@ -302,7 +324,7 @@ footer .pband{border:0;border-bottom:1px solid var(--line)}
   <a class="bk" href="https://bkeyad.co.kr" target="_blank" rel="noopener"><svg><use href="#bkey"/></svg>B:KEY <em>비결컴퍼니</em></a>
   <p>공연 기획·홍보·섭외 파트너: 비결컴퍼니(B:KEY)</p>
  </div></div>
- <nav class="fmap" style="display:flex;flex-wrap:wrap;justify-content:center;gap:4px 20px;padding:24px var(--gut) 0;font-size:14.5px;color:#CFC6C9" aria-label="전체 페이지"><a href="/about/">극단 소개</a><a href="/actors/">배우와 스태프</a><a href="/program/festival/">축제 뮤지컬</a><a href="/program/school/">찾아가는 학교 뮤지컬</a><a href="/program/local-story/">지역 창작 뮤지컬</a><a href="/program/event/">뮤지컬 갈라·행사 사회</a><a href="/contact/">공연 섭외 안내</a></nav>
+ <nav class="fmap" style="display:flex;flex-wrap:wrap;justify-content:center;gap:4px 20px;padding:24px var(--gut) 0;font-size:14.5px;color:#CFC6C9" aria-label="전체 페이지"><a href="/about/">극단 소개</a><a href="/actors/">배우와 스태프</a><a href="/program/festival/">축제 뮤지컬</a><a href="/program/family/">가족 뮤지컬</a><a href="/program/school/">찾아가는 학교 뮤지컬</a><a href="/program/local-story/">지역 창작 뮤지컬</a><a href="/program/event/">뮤지컬 갈라·행사 사회</a><a href="/contact/">공연 섭외 안내</a></nav>
  <div class="fin wrap">
   <img class="lg" src="media/logo-h.svg" alt="">
   상호 극단 여흥 · 대표 이재섭<br>© 극단 여흥
@@ -311,6 +333,14 @@ footer .pband{border:0;border-bottom:1px solid var(--line)}
 
 <script>
 const T=document.getElementById('top');addEventListener('scroll',()=>T.classList.toggle('on',scrollY>80),{passive:true});
+</script>
+<script>
+(function(){var v=document.querySelector('.film video'),b=document.querySelector('.film .hush');if(!v)return;
+var still=matchMedia('(prefers-reduced-motion:reduce)').matches,stop=still;
+function t(){b.textContent=v.paused?'영상 보기':'잠시 멈춤'}
+v.addEventListener('play',t);v.addEventListener('pause',t);t();
+b.addEventListener('click',function(){if(v.paused){stop=false;v.play()}else{stop=true;v.pause()}});
+new IntersectionObserver(function(e){if(e[0].isIntersecting){if(!stop)v.play().catch(function(){})}else v.pause()},{threshold:.35}).observe(v)})();
 </script>
 <script src="/profile.js" defer></script>
 </body>

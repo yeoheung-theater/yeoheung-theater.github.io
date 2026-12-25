@@ -192,3 +192,18 @@ footer .pband{border:0;border-bottom:1px solid var(--line)}
 .others b{font-family:var(--song);font-weight:400;font-size:19px;color:#FFF8EE}.others span{color:var(--mute);font-size:14px;text-align:right}.others a:hover b{color:var(--gold)}
 .fmap{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 20px;padding:24px var(--gut) 0;font-size:14.5px}.fmap a{padding:6px 0;color:#CFC6C9}.fmap a:hover{color:var(--gold)}
 @media (min-width:760px){.mini{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+/* 무대 영상 · 작품 */
+.live{background:#0A080B}
+.film{position:relative;margin-top:30px;aspect-ratio:16/9;background:#000;overflow:hidden;border:1px solid var(--line)}
+.film video{width:100%;height:100%;object-fit:cover;display:block}
+.film .hush{position:absolute;right:14px;bottom:14px;padding:8px 16px;font-size:13.5px;color:var(--cream);background:rgba(14,12,16,.66);border:1px solid rgba(243,237,227,.35);border-radius:99px}
+.work{display:grid;gap:18px;margin-top:26px}
+.work h3{font-family:var(--song);font-weight:300;font-size:clamp(25px,3.6vw,36px);line-height:1.35;color:#FFF8EE}
+.work h3 small{display:block;font-family:var(--sans);font-size:14.5px;color:var(--gold);margin-bottom:4px}
+.work p{color:#CFC6C9;max-width:620px}.work .go{justify-self:start;align-self:end}
+.stills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:18px}
+.stills img{width:100%;aspect-ratio:3/2;object-fit:cover}
+.body .ttl small{display:block;font-family:var(--sans);font-size:14.5px;color:var(--gold);margin-bottom:4px}
+.top nav a{white-space:nowrap}
+@media (min-width:760px){.top nav{gap:clamp(11px,1.9vw,26px)}.work{grid-template-columns:1fr auto;gap:8px 40px}.stills{grid-template-columns:repeat(4,minmax(0,1fr))}}
