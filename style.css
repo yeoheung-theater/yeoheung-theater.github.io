@@ -207,3 +207,5 @@ footer .pband{border:0;border-bottom:1px solid var(--line)}
 .body .ttl small{display:block;font-family:var(--sans);font-size:14.5px;color:var(--gold);margin-bottom:4px}
 .top nav a{white-space:nowrap}
 @media (min-width:760px){.top nav{gap:clamp(11px,1.9vw,26px)}.work{grid-template-columns:1fr auto;gap:8px 40px}.stills{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.play{display:grid;gap:26px}.play img{width:100%;max-width:300px;height:auto}
+@media (min-width:760px){.play{grid-template-columns:320px 1fr;gap:48px;align-items:center}.play img{max-width:none}}
